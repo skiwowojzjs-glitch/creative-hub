@@ -3,73 +3,52 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CREATIVE HUB PRO</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f3f5fa;color:#17233c;
-font-family:Arial,"Noto Sans KR",sans-serif}
+body{margin:0;background:#f3f5fa;color:#17233c;font-family:Arial,sans-serif}
 button,input,select{font:inherit}
-button{border:0;border-radius:8px;padding:10px 12px;
-background:#2457d6;color:white;cursor:pointer}
-button.sub{background:#edf1f8;color:#253651}
-button:disabled{opacity:.4}
-header{height:62px;background:white;border-bottom:1px solid #e5e9f1;
-display:flex;align-items:center;justify-content:space-between;
-padding:0 16px;position:sticky;top:0;z-index:10}
-.logo{font-size:19px;font-weight:900;color:#2457d6}
+button{border:0;border-radius:9px;padding:11px 14px;background:#2457d6;color:white;cursor:pointer}
+.secondary{background:#edf1f8;color:#253651}
+header{height:65px;background:white;display:flex;align-items:center;justify-content:space-between;padding:0 18px;border-bottom:1px solid #e5e9f1}
+.logo{font-size:20px;font-weight:900;color:#2457d6}
 .logo span{color:#17233c}
-header small{color:#77849a}
 main{max-width:1400px;margin:auto;padding:18px}
-.hero{background:linear-gradient(120deg,#142849,#3569e5);
-color:white;padding:22px;border-radius:15px;margin-bottom:16px}
-.hero h1{font-size:24px;margin:0 0 7px}
-.hero p{font-size:13px;color:#e0e9ff;margin:0}
-.editor{display:grid;grid-template-columns:210px minmax(0,1fr) 210px;
-gap:13px;align-items:start}
-.panel,.work{background:white;border:1px solid #e5e9f1;
-border-radius:13px;padding:13px;min-width:0}
-.panel h3{font-size:14px;margin:4px 0 12px}
-.group{border-bottom:1px solid #edf0f5;
-padding-bottom:13px;margin-bottom:13px}
-.group button{width:100%;margin:3px 0;text-align:left;font-size:13px}
-.group input,.group select{width:100%;padding:9px;
-border:1px solid #dce2ed;border-radius:7px;margin:5px 0}
-.workhead{display:flex;justify-content:space-between;
-align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
-.workhead h2{font-size:16px;margin:0}
-.stagewrap{background:#e9edf5;padding:10px;border-radius:10px;
-overflow:hidden}
-#stage{display:block;width:100%;height:auto;background:white;
-box-shadow:0 2px 12px #182b4515;touch-action:none}
+.hero{padding:25px;background:linear-gradient(120deg,#142849,#3569e5);color:white;border-radius:16px;margin-bottom:16px}
+.hero h1{margin:0 0 8px;font-size:25px}
+.hero p{margin:0;color:#dce7ff}
+.editor{display:grid;grid-template-columns:210px minmax(0,1fr) 210px;gap:13px;align-items:start}
+.panel,.work{background:white;border:1px solid #e5e9f1;border-radius:13px;padding:14px;min-width:0}
+.group{border-bottom:1px solid #edf0f5;padding-bottom:13px;margin-bottom:13px}
+.group h3{font-size:14px;margin:5px 0 12px}
+.group button{width:100%;margin:4px 0;text-align:left;font-size:13px}
+.group input,.group select{width:100%;padding:9px;border:1px solid #dce2ed;border-radius:7px;margin:5px 0}
+.workhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.workhead h2{font-size:17px}
+.stagewrap{background:#e9edf5;padding:10px;border-radius:10px;overflow:hidden}
+#stage{display:block;width:100%;height:auto;background:white;touch-action:none}
 [data-item]{cursor:move}
-[data-item].selected .outline{display:block}
-.outline{display:none;fill:none;stroke:#2457d6;
-stroke-width:3;stroke-dasharray:7 5;pointer-events:none}
-.properties{display:grid;grid-template-columns:1fr 1fr;
-gap:9px;margin-top:12px}
-.properties label{font-size:11px;color:#66758e}
-.properties input{display:block;width:100%;padding:8px;
-margin-top:4px;border:1px solid #dce2ed;border-radius:7px}
-.status{font-size:11px;color:#75829a;margin-top:10px}
-.layer{padding:9px;border:1px solid #e5e9f1;
-border-radius:7px;margin:5px 0;font-size:12px;
-display:flex;justify-content:space-between;gap:5px}
+.outline{display:none;fill:none;stroke:#2457d6;stroke-width:3;stroke-dasharray:7 5;pointer-events:none}
+.selected .outline{display:block}
+.properties{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:13px}
+.properties label{font-size:12px;color:#66758e}
+.properties input{display:block;width:100%;padding:8px;margin-top:5px;border:1px solid #dce2ed;border-radius:7px}
+.layer{padding:9px;border:1px solid #e5e9f1;border-radius:7px;margin:5px 0;font-size:12px;display:flex;justify-content:space-between;gap:5px}
 .layer.active{border-color:#2457d6;background:#edf3ff}
-.layer button{padding:4px 7px;font-size:11px}
-.bottom{margin-top:15px;background:white;border-radius:13px;
-padding:15px;color:#718097;font-size:12px;line-height:1.7}
-.mobiletools{display:none}
+.layer button{padding:5px 8px;font-size:11px}
+.status{font-size:12px;color:#718097;margin-top:12px}
+footer{background:white;padding:18px;border-radius:13px;margin-top:16px;color:#718097;font-size:13px}
 @media(max-width:850px){
- .editor{grid-template-columns:1fr}
- .panel{order:2}
- .work{order:1}
- .rightpanel{order:3}
- .mobiletools{display:block}
+.editor{grid-template-columns:1fr}
+.work{order:1}
+.panel{order:2}
+.rightpanel{order:3}
 }
 </style>
 </head>
 <body>
+
 <header>
  <div class="logo">✳ CREATIVE <span>HUB PRO</span></div>
  <small>전문 디자인 작업실</small>
@@ -78,20 +57,19 @@ padding:15px;color:#718097;font-size:12px;line-height:1.7}
 <main>
 <section class="hero">
  <h1>아이디어를 작품으로 완성하세요.</h1>
- <p>직접 만들고, 자유롭게 편집하고, 나만의 디자인을 완성하세요.</p>
+ <p>상상에서 완성까지, CREATIVE HUB와 함께.</p>
 </section>
 
 <div class="editor">
-<!-- 왼쪽 도구 -->
+
 <aside class="panel">
  <div class="group">
-  <h3>디자인 요소</h3>
+  <h3>디자인 요소 추가</h3>
   <button onclick="addText()">＋ 텍스트 추가</button>
   <button onclick="addRect()">▰ 사각형 추가</button>
   <button onclick="addCircle()">● 원 추가</button>
   <button onclick="document.getElementById('imageFile').click()">▧ 이미지 업로드</button>
-  <input type="file" id="imageFile" accept="image/*"
-  hidden onchange="uploadImage(event)">
+  <input type="file" id="imageFile" accept="image/*" hidden onchange="uploadImage(event)">
  </div>
 
  <div class="group">
@@ -101,36 +79,32 @@ padding:15px;color:#718097;font-size:12px;line-height:1.7}
  </div>
 
  <div class="group">
-  <h3>실행 관리</h3>
-  <button class="sub" onclick="undo()">↶ 실행 취소</button>
-  <button class="sub" onclick="redo()">↷ 다시 실행</button>
-  <button class="sub" onclick="saveProject()">작업 저장</button>
-  <button class="sub" onclick="loadProject()">작업 불러오기</button>
+  <h3>작업 관리</h3>
+  <button class="secondary" onclick="undo()">↶ 실행 취소</button>
+  <button class="secondary" onclick="redo()">↷ 다시 실행</button>
+  <button class="secondary" onclick="saveProject()">작업 저장</button>
+  <button class="secondary" onclick="loadProject()">작업 불러오기</button>
+  <button class="secondary" onclick="newProject()">새 프로젝트</button>
  </div>
 
  <div class="group">
   <h3>파일 내보내기</h3>
   <button onclick="exportSVG()">SVG 다운로드</button>
   <button onclick="exportPNG()">PNG 다운로드</button>
-  <button class="sub" onclick="newProject()">새 프로젝트</button>
  </div>
 </aside>
 
-<!-- 중앙 작업 공간 -->
 <section class="work">
  <div class="workhead">
-  <h2>디자인 캔버스</h2>
+  <h2>디자인 편집 캔버스</h2>
   <small id="count">요소 0개</small>
  </div>
 
  <div class="stagewrap">
-  <svg id="stage" viewBox="0 0 800 500"
-  xmlns="http://www.w3.org/2000/svg">
-   <rect width="800" height="500" fill="#ffffff"/>
-   <text x="400" y="240" text-anchor="middle"
-   font-size="25" fill="#c0c9d8">CREATIVE HUB</text>
-   <text x="400" y="270" text-anchor="middle"
-   font-size="14" fill="#9aa7ba">새로운 디자인을 시작하세요.</text>
+  <svg id="stage" viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg">
+   <rect width="800" height="500" fill="white"/>
+   <text x="400" y="245" text-anchor="middle" fill="#c0c9d8" font-size="25">CREATIVE HUB PRO</text>
+   <text x="400" y="275" text-anchor="middle" fill="#9aa7ba" font-size="14">새로운 디자인을 시작하세요.</text>
   </svg>
  </div>
 
@@ -142,39 +116,29 @@ padding:15px;color:#718097;font-size:12px;line-height:1.7}
   <label>회전 각도<input id="pr" type="number" onchange="changeProp('r',this.value)"></label>
   <label>색상<input id="pc" type="color" value="#2457d6" onchange="changeColor(this.value)"></label>
  </div>
- <div class="status" id="status">요소를 선택하면 속성을 편집할 수 있습니다.</div>
+ <div class="status" id="status">요소를 선택하면 편집할 수 있습니다.</div>
 </section>
 
-<!-- 오른쪽 레이어 -->
 <aside class="panel rightpanel">
  <div class="group">
   <h3>레이어 관리</h3>
   <div id="layers"></div>
-  <button class="sub" onclick="moveLayer(1)">↑ 앞으로</button>
-  <button class="sub" onclick="moveLayer(-1)">↓ 뒤로</button>
-  <button class="sub" onclick="deleteItem()">선택 요소 삭제</button>
+  <button class="secondary" onclick="moveLayer(1)">↑ 앞으로</button>
+  <button class="secondary" onclick="moveLayer(-1)">↓ 뒤로</button>
+  <button class="secondary" onclick="deleteItem()">선택 요소 삭제</button>
  </div>
  <div class="group">
   <h3>정렬</h3>
-  <button class="sub" onclick="alignCenter()">가로 중앙 정렬</button>
-  <button class="sub" onclick="alignMiddle()">세로 중앙 정렬</button>
- </div>
- <div class="group">
-  <h3>작업 정보</h3>
-  <p style="font-size:12px;color:#718097;line-height:1.8">
-   캔버스: 800 × 500<br>
-   형식: SVG 디자인<br>
-   저장: 브라우저 자동 저장
-  </p>
+  <button class="secondary" onclick="alignCenter()">가로 중앙 정렬</button>
+  <button class="secondary" onclick="alignMiddle()">세로 중앙 정렬</button>
  </div>
 </aside>
 </div>
 
-<section class="bottom">
- <strong>CREATIVE HUB PRO</strong><br>
- 나만의 창작 공간에서 자유롭게 디자인을 제작하세요.
- 작업 내용은 이 브라우저에 자동 저장됩니다.
-</section>
+<footer>
+<strong>CREATIVE HUB PRO</strong><br>
+창작과 디자인을 위한 종합 전문 플랫폼
+</footer>
 </main>
 
 <script>
@@ -183,369 +147,356 @@ const stage=document.getElementById("stage");
 let selected=null,counter=0,drag=null;
 let history=[],historyIndex=-1,restoring=false;
 
-function items(){
- return [...stage.querySelectorAll("[data-item]")];
-}
-function makeGroup(x,y,w,h,content,fill="#2457d6",name="요소"){
- const g=document.createElementNS(NS,"g");
- g.dataset.item="item-"+(++counter);
- g.dataset.name=name;
- g.dataset.x=x;g.dataset.y=y;
- g.dataset.w=w;g.dataset.h=h;
- g.dataset.bw=w;g.dataset.bh=h;
- g.dataset.r=0;
- g.dataset.fill=fill;
- g.innerHTML=content+
- `<rect class="outline" x="0" y="0" width="${w}" height="${h}"/>`;
- stage.appendChild(g);
- transform(g);
- select(g);
- update();
- record();
- return g;
-}
+function items(){return [...stage.querySelectorAll("[data-item]")]}
+
 function transform(g){
- const x=+g.dataset.x,y=+g.dataset.y;
- const w=+g.dataset.w,h=+g.dataset.h;
- const bw=+g.dataset.bw,bh=+g.dataset.bh;
- const r=+g.dataset.r;
- g.setAttribute("transform",
- `translate(${x} ${y}) rotate(${r} ${bw/2} ${bh/2}) scale(${w/bw} ${h/bh})`);
-}
-function addText(){
- const t=prompt("디자인에 넣을 글자를 입력하세요.","나의 새로운 디자인");
- if(t===null)return;
- makeGroup(180,190,440,100,
- `<text x="220" y="62" text-anchor="middle"
- font-size="38" font-weight="bold" fill="#2457d6">${escapeXML(t)}</text>`,
- "#2457d6","텍스트");
-}
-function addRect(){
- makeGroup(280,170,220,140,
- `<rect width="220" height="140" rx="12" fill="#2457d6"/>`,
- "#2457d6","사각형");
-}
-function addCircle(){
- makeGroup(310,160,160,160,
- `<circle cx="80" cy="80" r="75" fill="#8b72f8"/>`,
- "#8b72f8","원");
-}
-function escapeXML(s){
- return s.replace(/[&<>"']/g,c=>({
- "&":"&amp;","<":"&lt;",">":"&gt;",
- '"':"&quot;","'":"&apos;"
- })[c]);
-}
-function select(g){
- if(selected)selected.classList.remove("selected");
- selected=g;
- if(g)g.classList.add("selected");
- updateProperties();
- updateLayers();
-}
-function updateProperties(){
- if(!selected)return;
- ["x","y","w","h","r"].forEach(k=>{
-  const id={x:"px",y:"py",w:"pw",h:"ph",r:"pr"}[k];
-  document.getElementById(id).value=
-  Math.round(+selected.dataset[k]);
- });
- const fill=selected.dataset.fill;
- if(/^#[0-9a-f]{6}$/i.test(fill))
-  document.getElementById("pc").value=fill;
- document.getElementById("status").textContent=
- "선택 요소: "+selected.dataset.name;
-}
-function changeProp(key,value){
- if(!selected)return;
- let n=Number(value);
- if(!Number.isFinite(n))return;
- if(key==="w"||key==="h")n=Math.max(1,Math.min(2000,n));
- if(key==="r")n=Math.max(-3600,Math.min(3600,n));
- selected.dataset[key]=n;
- transform(selected);
- record();
-}
-function changeColor(color){
- if(!selected)return;
- selected.dataset.fill=color;
- selected.querySelectorAll("text,rect,circle,ellipse,path,polygon")
- .forEach(el=>el.setAttribute("fill",color));
- record();
-}
-function update(){
- document.getElementById("count").textContent=
- "요소 "+items().length+"개";
- updateLayers();
-}
-function updateLayers(){
- const box=document.getElementById("layers");
- box.innerHTML="";
- [...items()].reverse().forEach((g)=>{
-  const row=document.createElement("div");
-  row.className="layer"+(g===selected?" active":"");
-  const label=document.createElement("span");
-  label.textContent=g.dataset.name;
-  const btn=document.createElement("button");
-  btn.textContent="선택";
-  btn.onclick=()=>select(g);
-  row.append(label,btn);
-  box.appendChild(row);
- });
-}
-function deleteItem(){
- if(!selected)return;
- const old=selected;
- selected=null;
- old.remove();
- update();
- record();
- document.getElementById("status").textContent="요소를 삭제했습니다.";
-}
-function moveLayer(direction){
- if(!selected)return;
- if(direction===1){
-  const next=selected.nextElementSibling;
-  if(next)stage.insertBefore(next,selected);
- }else{
-  const prev=selected.previousElementSibling;
-  if(prev&&prev.hasAttribute("data-item"))
-   stage.insertBefore(selected,prev);
- }
- updateLayers();
- record();
-}
-function alignCenter(){
- if(!selected)return;
- selected.dataset.x=(800-+selected.dataset.w)/2;
- transform(selected);updateProperties();record();
-}
-function alignMiddle(){
- if(!selected)return;
- selected.dataset.y=(500-+selected.dataset.h)/2;
- transform(selected);updateProperties();record();
-}
-function uploadImage(event){
- const file=event.target.files[0];
- if(!file)return;
- if(!file.type.startsWith("image/")){
-  alert("이미지 파일만 업로드할 수 있습니다.");return;
- }
- if(file.size>3*1024*1024){
-  alert("현재 버전에서는 3MB 이하의 이미지를 권장합니다.");return;
- }
- const reader=new FileReader();
- reader.onload=()=>{
-  const image=new Image();
-  image.onload=()=>{
-   const ratio=Math.min(400/image.width,300/image.height,1);
-   const w=Math.round(image.width*ratio);
-   const h=Math.round(image.height*ratio);
-   const data=String(reader.result);
-   makeGroup(180,100,w,h,
-    `<image href="${data}" x="0" y="0" width="${w}" height="${h}" preserveAspectRatio="none"/>`,
-    "#ffffff","이미지");
-  };
-  image.onerror=()=>alert("이미지를 읽을 수 없습니다.");
-  image.src=reader.result;
- };
- reader.readAsDataURL(file);
- event.target.value="";
-}
-function snapshot(){
- return {
-  html:[...stage.children].filter(e=>e.hasAttribute("data-item"))
-   .map(e=>e.outerHTML),
-  counter
- };
-}
-function record(){
- if(restoring)return;
- const s=snapshot();
- history=history.slice(0,historyIndex+1);
- history.push(s);
- if(history.length>40)history.shift();
- historyIndex=history.length-1;
- autoSave();
-}
-function restore(s){
- restoring=true;
- selected=null;
- stage.innerHTML='<rect width="800" height="500" fill="#fff"/>';
- s.html.forEach(html=>{
-  const temp=document.createElementNS(NS,"svg");
-  temp.innerHTML=html;
-  stage.appendChild(temp.firstElementChild);
- });
- counter=s.counter;
- restoring=false;
- update();
- autoSave();
-}
-function undo(){
- if(historyIndex<=0)return;
- historyIndex--;
- restore(history[historyIndex]);
-}
-function redo(){
- if(historyIndex>=history.length-1)return;
- historyIndex++;
- restore(history[historyIndex]);
-}
-function autoSave(){
- try{
-  localStorage.setItem("creativeHubPro",
-  JSON.stringify(snapshot()));
- }catch(e){
-  document.getElementById("status").textContent=
-  "저장 공간이 부족합니다. 이미지 크기를 줄여 주세요.";
- }
-}
-function saveProject(){
- autoSave();
- alert("현재 기기에 작업을 저장했습니다.");
-}
-function loadProject(){
- const raw=localStorage.getItem("creativeHubPro");
- if(!raw){alert("저장된 작업이 없습니다.");return;}
- try{
-  const data=JSON.parse(raw);
-  history=[data];historyIndex=0;
-  restore(data);
-  alert("작업을 불러왔습니다.");
- }catch(e){alert("저장 파일을 읽을 수 없습니다.");}
-}
-function newProject(){
- if(!confirm("새 프로젝트를 시작할까요?"))return;
- selected=null;
- stage.innerHTML='<rect width="800" height="500" fill="#fff"/>';
- record();update();
-}
-function cleanSVG(){
- const clone=stage.cloneNode(true);
- clone.querySelectorAll(".outline").forEach(e=>e.remove());
- clone.querySelectorAll(".selected").forEach(e=>e.classList.remove("selected"));
- return new XMLSerializer().serializeToString(clone);
-}
-function download(blob,name){
- const url=URL.createObjectURL(blob);
- const a=document.createElement("a");
- a.href=url;a.download=name;a.click();
- setTimeout(()=>URL.revokeObjectURL(url),1000);
-}
-function exportSVG(){
- download(new Blob([cleanSVG()],{type:"image/svg+xml"}),
- "creative-hub.svg");
-}
-function exportPNG(){
- const url=URL.createObjectURL(new Blob([cleanSVG()],
- {type:"image/svg+xml"}));
- const img=new Image();
- img.onload=()=>{
-  const c=document.createElement("canvas");
-  c.width=1600;c.height=1000;
-  c.getContext("2d").drawImage(img,0,0,1600,1000);
-  URL.revokeObjectURL(url);
-  c.toBlob(b=>{
-   if(b)download(b,"creative-hub.png");
-   else alert("PNG 변환에 실패했습니다.");
-  },"image/png");
- };
- img.onerror=()=>{URL.revokeObjectURL(url);alert("이미지를 변환하지 못했습니다.");};
- img.src=url;
+let x=+g.dataset.x,y=+g.dataset.y;
+let w=+g.dataset.w,h=+g.dataset.h;
+g.setAttribute("transform",
+`translate(${x} ${y}) rotate(${g.dataset.r} ${g.dataset.bw/2} ${g.dataset.bh/2}) scale(${w/g.dataset.bw} ${h/g.dataset.bh})`);
 }
 
-// 마우스 및 터치 이동
-function point(e){
- const p=stage.createSVGPoint();
- p.x=e.clientX;p.y=e.clientY;
- return p.matrixTransform(stage.getScreenCTM().inverse());
+function escapeXML(s){
+return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&apos;"}[c]));
 }
+
+function makeGroup(x,y,w,h,content,fill,name){
+let g=document.createElementNS(NS,"g");
+g.dataset.item="item-"+(++counter);
+g.dataset.name=name;
+Object.assign(g.dataset,{x,y,w,h,bw:w,bh:h,r:0,fill});
+g.innerHTML=content+`<rect class="outline" width="${w}" height="${h}"/>`;
+stage.appendChild(g);
+transform(g);
+select(g);
+update();
+record();
+}
+
+function addText(){
+let value=prompt("넣을 글자를 입력하세요.","나의 디자인");
+if(value===null)return;
+makeGroup(180,190,440,100,
+`<text x="220" y="62" text-anchor="middle" font-size="38" font-weight="bold" fill="#2457d6">${escapeXML(value)}</text>`,
+"#2457d6","텍스트");
+}
+
+function addRect(){
+makeGroup(280,170,220,140,
+'<rect width="220" height="140" rx="12" fill="#2457d6"/>',
+"#2457d6","사각형");
+}
+
+function addCircle(){
+makeGroup(310,160,160,160,
+'<circle cx="80" cy="80" r="75" fill="#8b72f8"/>',
+"#8b72f8","원");
+}
+
+function select(g){
+if(selected)selected.classList.remove("selected");
+selected=g;
+if(g)g.classList.add("selected");
+updateProperties();
+updateLayers();
+}
+
+function updateProperties(){
+if(!selected)return;
+["x","y","w","h","r"].forEach(k=>{
+let id={x:"px",y:"py",w:"pw",h:"ph",r:"pr"}[k];
+document.getElementById(id).value=Math.round(+selected.dataset[k]);
+});
+let c=selected.dataset.fill;
+if(/^#[0-9a-f]{6}$/i.test(c))document.getElementById("pc").value=c;
+document.getElementById("status").textContent="선택 요소: "+selected.dataset.name;
+}
+
+function changeProp(key,value){
+if(!selected)return;
+let n=Number(value);
+if(!Number.isFinite(n))return;
+if(key==="w"||key==="h")n=Math.max(1,Math.min(2000,n));
+selected.dataset[key]=n;
+transform(selected);
+record();
+}
+
+function changeColor(color){
+if(!selected)return;
+selected.dataset.fill=color;
+selected.querySelectorAll("text,rect,circle,image,path,polygon").forEach(el=>{
+if(!el.classList.contains("outline"))el.setAttribute("fill",color);
+});
+record();
+}
+
+function update(){
+document.getElementById("count").textContent="요소 "+items().length+"개";
+updateLayers();
+}
+
+function updateLayers(){
+let box=document.getElementById("layers");
+box.innerHTML="";
+items().reverse().forEach(g=>{
+let row=document.createElement("div");
+row.className="layer"+(g===selected?" active":"");
+let name=document.createElement("span");
+name.textContent=g.dataset.name;
+let btn=document.createElement("button");
+btn.textContent="선택";
+btn.onclick=()=>select(g);
+row.append(name,btn);
+box.appendChild(row);
+});
+}
+
+function deleteItem(){
+if(!selected)return;
+selected.remove();selected=null;
+update();record();
+}
+
+function moveLayer(direction){
+if(!selected)return;
+if(direction===1){
+let next=selected.nextElementSibling;
+if(next)stage.insertBefore(next,selected);
+}else{
+let prev=selected.previousElementSibling;
+if(prev&&prev.hasAttribute("data-item"))stage.insertBefore(selected,prev);
+}
+record();updateLayers();
+}
+
+function alignCenter(){
+if(!selected)return;
+selected.dataset.x=(800-selected.dataset.w)/2;
+transform(selected);updateProperties();record();
+}
+
+function alignMiddle(){
+if(!selected)return;
+selected.dataset.y=(500-selected.dataset.h)/2;
+transform(selected);updateProperties();record();
+}
+
+function uploadImage(e){
+let file=e.target.files[0];
+if(!file)return;
+if(!file.type.startsWith("image/")){alert("이미지 파일을 선택하세요.");return;}
+if(file.size>3*1024*1024){alert("3MB 이하 이미지를 선택해 주세요.");return;}
+let reader=new FileReader();
+reader.onload=()=>{
+let img=new Image();
+img.onload=()=>{
+let ratio=Math.min(400/img.width,300/img.height,1);
+let w=Math.round(img.width*ratio),h=Math.round(img.height*ratio);
+makeGroup(180,100,w,h,
+`<image href="${reader.result}" width="${w}" height="${h}" preserveAspectRatio="none"/>`,
+"#ffffff","이미지");
+};
+img.src=reader.result;
+};
+reader.readAsDataURL(file);
+e.target.value="";
+}
+
+function snapshot(){
+return {html:items().map(g=>g.outerHTML),counter};
+}
+
+function record(){
+if(restoring)return;
+history=history.slice(0,historyIndex+1);
+history.push(snapshot());
+if(history.length>40)history.shift();
+historyIndex=history.length-1;
+autoSave();
+}
+
+function restore(s){
+restoring=true;
+selected=null;
+stage.innerHTML='<rect width="800" height="500" fill="white"/>';
+s.html.forEach(html=>{
+let temp=document.createElementNS(NS,"svg");
+temp.innerHTML=html;
+stage.appendChild(temp.firstElementChild);
+});
+counter=s.counter;
+restoring=false;
+update();
+autoSave();
+}
+
+function undo(){
+if(historyIndex<=0)return;
+historyIndex--;
+restore(history[historyIndex]);
+}
+
+function redo(){
+if(historyIndex>=history.length-1)return;
+historyIndex++;
+restore(history[historyIndex]);
+}
+
+function autoSave(){
+try{localStorage.setItem("creativeHubPro",JSON.stringify(snapshot()));}
+catch(e){document.getElementById("status").textContent="저장 공간이 부족합니다.";}
+}
+
+function saveProject(){
+autoSave();
+alert("작업을 저장했습니다.");
+}
+
+function loadProject(){
+let raw=localStorage.getItem("creativeHubPro");
+if(!raw){alert("저장된 작업이 없습니다.");return;}
+try{
+let data=JSON.parse(raw);
+history=[data];historyIndex=0;
+restore(data);
+alert("작업을 불러왔습니다.");
+}catch(e){alert("파일을 읽지 못했습니다.");}
+}
+
+function newProject(){
+if(!confirm("새 프로젝트를 시작할까요?"))return;
+selected=null;
+stage.innerHTML='<rect width="800" height="500" fill="white"/>';
+record();update();
+}
+
+function cleanSVG(){
+let clone=stage.cloneNode(true);
+clone.querySelectorAll(".outline").forEach(e=>e.remove());
+clone.querySelectorAll(".selected").forEach(e=>e.classList.remove("selected"));
+return new XMLSerializer().serializeToString(clone);
+}
+
+function download(blob,name){
+let url=URL.createObjectURL(blob);
+let a=document.createElement("a");
+a.href=url;a.download=name;a.click();
+setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+
+function exportSVG(){
+download(new Blob([cleanSVG()],{type:"image/svg+xml"}),"creative-hub.svg");
+}
+
+function exportPNG(){
+let url=URL.createObjectURL(new Blob([cleanSVG()],{type:"image/svg+xml"}));
+let img=new Image();
+img.onload=()=>{
+let c=document.createElement("canvas");
+c.width=1600;c.height=1000;
+c.getContext("2d").drawImage(img,0,0,1600,1000);
+URL.revokeObjectURL(url);
+c.toBlob(b=>{if(b)download(b,"creative-hub.png");else alert("변환 실패");},"image/png");
+};
+img.onerror=()=>{URL.revokeObjectURL(url);alert("이미지 변환에 실패했습니다.");};
+img.src=url;
+}
+
+// 캔버스 터치 및 이동
+function point(e){
+let p=stage.createSVGPoint();
+p.x=e.clientX;p.y=e.clientY;
+return p.matrixTransform(stage.getScreenCTM().inverse());
+}
+
 stage.addEventListener("pointerdown",e=>{
- const g=e.target.closest("[data-item]");
- if(!g)return;
- select(g);
- const p=point(e);
- drag={g,startX:p.x,startY:p.y,
-  x:+g.dataset.x,y:+g.dataset.y,changed:false};
- stage.setPointerCapture(e.pointerId);
+let g=e.target.closest("[data-item]");
+if(!g)return;
+select(g);
+let p=point(e);
+drag={g,sx:p.x,sy:p.y,x:+g.dataset.x,y:+g.dataset.y,changed:false};
+stage.setPointerCapture(e.pointerId);
 });
+
 stage.addEventListener("pointermove",e=>{
- if(!drag)return;
- const p=point(e);
- const dx=p.x-drag.startX,dy=p.y-drag.startY;
- if(Math.abs(dx)+Math.abs(dy)>1)drag.changed=true;
- drag.g.dataset.x=drag.x+dx;
- drag.g.dataset.y=drag.y+dy;
- transform(drag.g);
- updateProperties();
+if(!drag)return;
+let p=point(e);
+let dx=p.x-drag.sx,dy=p.y-drag.sy;
+if(Math.abs(dx)+Math.abs(dy)>1)drag.changed=true;
+drag.g.dataset.x=drag.x+dx;
+drag.g.dataset.y=drag.y+dy;
+transform(drag.g);
+updateProperties();
 });
+
 function endDrag(){
- if(!drag)return;
- const changed=drag.changed;
- drag=null;
- if(changed)record();
+if(!drag)return;
+let changed=drag.changed;
+drag=null;
+if(changed)record();
 }
 stage.addEventListener("pointerup",endDrag);
 stage.addEventListener("pointercancel",endDrag);
 
 // 템플릿 20종
 const templates=[
-"미니멀 포스터","블루 비즈니스","퍼플 이벤트",
-"카페 홍보","음악 페스티벌","여행 포스터",
-"교육 카드뉴스","브랜드 소개","제품 홍보",
-"생일 축하","책 표지","전시회 안내",
-"스포츠 이벤트","패션 배너","기술 콘퍼런스",
-"자연 캠페인","영화 포스터","사진 프레임",
-"온라인 강의","심플 명함"
+"미니멀 포스터","블루 비즈니스","퍼플 이벤트","카페 홍보",
+"음악 페스티벌","여행 포스터","교육 카드뉴스","브랜드 소개",
+"제품 홍보","생일 축하","책 표지","전시회 안내",
+"스포츠 이벤트","패션 배너","기술 콘퍼런스","자연 캠페인",
+"영화 포스터","사진 프레임","온라인 강의","심플 명함"
 ];
-const sel=document.getElementById("templateSelect");
+
+const palettes=[
+["#17233c","#2457d6"],["#102b50","#55a5ed"],
+["#351a62","#a77bff"],["#5d3021","#e8a16b"],
+["#17172c","#ed4b8a"],["#163e67","#7ac6e8"],
+["#193f68","#f0b94c"],["#17233c","#4e79d8"],
+["#3d304d","#ed9d53"],["#6c3560","#f4c3da"],
+["#203b58","#d9c29a"],["#302b52","#c5a9ed"],
+["#152f48","#e5a84b"],["#251d2f","#e98cb1"],
+["#182f58","#53a6ce"],["#214b3d","#9abf86"],
+["#202033","#d64b57"],["#34435b","#a9bfd8"],
+["#1b3960","#6fa6ef"],["#25364c","#b4c6d8"]
+];
+
+let sel=document.getElementById("templateSelect");
 templates.forEach((t,i)=>{
- const o=document.createElement("option");
- o.value=i;o.textContent=(i+1)+". "+t;sel.appendChild(o);
+let o=document.createElement("option");
+o.value=i;o.textContent=(i+1)+". "+t;
+sel.appendChild(o);
 });
+
 function applyTemplate(){
- const i=+sel.value;
- const palettes=[
- ["#17233c","#2457d6"],["#102b50","#55a5ed"],
- ["#351a62","#a77bff"],["#5d3021","#e8a16b"],
- ["#17172c","#ed4b8a"],["#163e67","#7ac6e8"],
- ["#193f68","#f0b94c"],["#17233c","#4e79d8"],
- ["#3d304d","#ed9d53"],["#6c3560","#f4c3da"],
- ["#203b58","#d9c29a"],["#302b52","#c5a9ed"],
- ["#152f48","#e5a84b"],["#251d2f","#e98cb1"],
- ["#182f58","#53a6ce"],["#214b3d","#9abf86"],
- ["#202033","#d64b57"],["#34435b","#a9bfd8"],
- ["#1b3960","#6fa6ef"],["#25364c","#b4c6d8"]
- ];
- const [bg,accent]=palettes[i];
- const title=templates[i];
- stage.innerHTML='<rect width="800" height="500" fill="#fff"/>';
- selected=null;
- makeGroup(0,0,800,500,
- `<rect width="800" height="500" fill="${bg}"/>
- <rect x="45" y="45" width="710" height="410" rx="10"
- fill="none" stroke="${accent}" stroke-width="3"/>
- <circle cx="660" cy="125" r="55" fill="${accent}" opacity=".8"/>
- <text x="70" y="170" font-size="23" fill="${accent}">CREATIVE HUB</text>
- <text x="70" y="270" font-size="57" font-weight="bold"
- fill="#ffffff">${escapeXML(title)}</text>
- <text x="70" y="330" font-size="22" fill="#ffffff">
- YOUR CREATIVE IDEA</text>
- <text x="70" y="405" font-size="15" fill="${accent}">
- DESIGN • CREATE • SHARE</text>`,
- bg,"템플릿");
- update();
+let i=Number(sel.value);
+let bg=palettes[i][0],accent=palettes[i][1];
+let title=templates[i];
+stage.innerHTML='<rect width="800" height="500" fill="white"/>';
+selected=null;
+makeGroup(0,0,800,500,
+`<rect width="800" height="500" fill="${bg}"/>
+<rect x="45" y="45" width="710" height="410" rx="10" fill="none" stroke="${accent}" stroke-width="3"/>
+<circle cx="660" cy="125" r="55" fill="${accent}"/>
+<text x="70" y="170" font-size="23" fill="${accent}">CREATIVE HUB</text>
+<text x="70" y="270" font-size="57" font-weight="bold" fill="white">${escapeXML(title)}</text>
+<text x="70" y="330" font-size="22" fill="white">YOUR CREATIVE IDEA</text>
+<text x="70" y="405" font-size="15" fill="${accent}">DESIGN • CREATE • SHARE</text>`,
+bg,"템플릿");
 }
-const initial=snapshot();
-history=[initial];historyIndex=0;
-const saved=localStorage.getItem("creativeHubPro");
+
+history=[snapshot()];
+historyIndex=0;
+
+try{
+let saved=localStorage.getItem("creativeHubPro");
 if(saved){
- try{
-  const data=JSON.parse(saved);
-  history=[data];historyIndex=0;restore(data);
- }catch(e){}
+let data=JSON.parse(saved);
+history=[data];historyIndex=0;
+restore(data);
 }
+}catch(e){}
+
 update();
 </script>
 </body>
